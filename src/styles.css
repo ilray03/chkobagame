@@ -558,14 +558,15 @@ button {
 /* Playing Cards */
 .chkoba-card {
   position: relative;
-  border-radius: 12px;
+  border-radius: 11px;
   padding: 0;
-  border: 2px solid #8c5f1f;
-  background: linear-gradient(175deg, #fffaf0 0%, #efe0be 100%);
+  border: 1.5px solid #9b7d4e;
+  background: #fdfaf0;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   user-select: none;
   flex-shrink: 0;
+  overflow: hidden;
 }
 
 .chkoba-card--xs {
@@ -575,19 +576,25 @@ button {
 }
 
 .chkoba-card--sm {
-  width: 58px;
-  height: 84px;
-  border-radius: 9px;
+  width: 60px;
+  height: 86px;
+  border-radius: 8px;
 }
 
 .chkoba-card--md {
-  width: 78px;
-  height: 112px;
+  width: 82px;
+  height: 118px;
 }
 
 .chkoba-card--lg {
-  width: 88px;
-  height: 126px;
+  width: 92px;
+  height: 132px;
+}
+
+.chkoba-face-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 button.chkoba-card:not(.is-disabled):hover {
