@@ -1,5 +1,5 @@
 import React, { useId } from 'react';
-import { Card, CardValue, Suit } from '../engine/types';
+import { Card, Suit } from '../engine/types';
 import { isHayya } from '../engine/chkoba';
 
 interface PlayingCardProps {
@@ -15,524 +15,217 @@ interface PlayingCardProps {
 }
 
 export function SuitIcon({ suit, size = 24 }: { suit: Suit; size?: number }) {
-  const uid = useId().replace(/:/g, '');
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true">
-      <SuitDefs uid={uid} />
-      <SuitGlyph suit={suit} uid={uid} cx={32} cy={32} scale={1} />
+      <SuitShape suit={suit} cx={32} cy={32} scale={1.15} />
     </svg>
   );
 }
 
-function SuitDefs({ uid }: { uid: string }) {
-  return (
-    <defs>
-      <radialGradient id={`coin-${uid}`} cx="38%" cy="32%" r="68%">
-        <stop offset="0%" stopColor="#fff4b8" />
-        <stop offset="50%" stopColor="#e5a928" />
-        <stop offset="100%" stopColor="#9a610a" />
-      </radialGradient>
-      <linearGradient id={`cup-${uid}`} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#f8cf65" />
-        <stop offset="48%" stopColor="#cb3026" />
-        <stop offset="100%" stopColor="#77140e" />
-      </linearGradient>
-      <linearGradient id={`blade-${uid}`} x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stopColor="#f1f8fc" />
-        <stop offset="55%" stopColor="#83a8c4" />
-        <stop offset="100%" stopColor="#234866" />
-      </linearGradient>
-      <linearGradient id={`club-${uid}`} x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stopColor="#b97b38" />
-        <stop offset="50%" stopColor="#734117" />
-        <stop offset="100%" stopColor="#422108" />
-      </linearGradient>
-    </defs>
-  );
+function getSuitFill(suit: Suit): string {
+  return suit === 'dinari' || suit === 'kopa' ? '#ee0000' : '#0b0b0b';
 }
 
-function SuitGlyph({
+function SuitShape({
   suit,
-  uid,
   cx,
   cy,
   scale = 1,
   rotation = 0,
 }: {
   suit: Suit;
-  uid: string;
   cx: number;
   cy: number;
   scale?: number;
   rotation?: number;
 }) {
+  const fill = getSuitFill(suit);
   const transform = `translate(${cx} ${cy}) rotate(${rotation}) scale(${scale}) translate(-32 -32)`;
+
   switch (suit) {
     case 'dinari':
+      // Classic Tunisian concave-edged red diamond (Carreau / Dinari)
       return (
         <g transform={transform}>
-          <circle cx="32" cy="32" r="24" fill={`url(#coin-${uid})`} stroke="#704404" strokeWidth="2.8" />
-          <circle cx="32" cy="32" r="18" fill="none" stroke="#fff3be" strokeWidth="1.4" strokeDasharray="3 2" />
-          <polygon
-            points="32,14 36.5,24.5 48,24.5 39,31.5 42.5,43 32,36 21.5,43 25,31.5 16,24.5 27.5,24.5"
-            fill="#a3221a"
-            stroke="#6e130d"
-            strokeWidth="1.1"
+          <path
+            d="M32 7 Q38 24 55 32 Q38 40 32 57 Q26 40 9 32 Q26 24 32 7 Z"
+            fill={fill}
           />
-          <circle cx="32" cy="31" r="3.6" fill="#ffe98e" />
         </g>
       );
     case 'kopa':
+      // Classic Tunisian red heart (Coeur / Kopa)
       return (
         <g transform={transform}>
           <path
-            d="M16 14 H48 L44 30 C42 38 37 42 32 42 C27 42 22 38 20 30 Z"
-            fill={`url(#cup-${uid})`}
-            stroke="#59110c"
-            strokeWidth="2.4"
+            d="M32 55 C28 50 10 38 10 23 C10 14 17 9 24 9 C28.5 9 31 12 32 15 C33 12 35.5 9 40 9 C47 9 54 14 54 23 C54 38 36 50 32 55 Z"
+            fill={fill}
           />
-          <ellipse cx="32" cy="14" rx="16" ry="4" fill="#f7d577" stroke="#6b4308" strokeWidth="2" />
-          <rect x="29" y="41" width="6" height="10" rx="2" fill="#d99f33" stroke="#6b4308" strokeWidth="1.5" />
-          <path d="M20 53 H44 L41 49 H23 Z" fill="#eab84b" stroke="#6b4308" strokeWidth="1.8" />
-          <circle cx="32" cy="27" r="4.2" fill="#fff2c2" opacity="0.88" />
         </g>
       );
     case 'spada':
+      // Classic Tunisian black spade (Pique / Spada)
       return (
         <g transform={transform}>
           <path
-            d="M32 6 L38.5 19 L35.5 44 H28.5 L25.5 19 Z"
-            fill={`url(#blade-${uid})`}
-            stroke="#163247"
-            strokeWidth="2.2"
+            d="M32 8 C24 20 11 28 11 38 C11 45 17 49 23 49 C26.5 49 29 47 30.5 44.5 C29.8 49.5 27.5 53 23 56 H41 C36.5 53 34.2 49.5 33.5 44.5 C35 47 37.5 49 41 49 C47 49 53 45 53 38 C53 28 40 20 32 8 Z"
+            fill={fill}
           />
-          <line x1="32" y1="11" x2="32" y2="41" stroke="#ffffff" strokeWidth="1.4" opacity="0.75" />
-          <path d="M18 42 Q32 47 46 42 L46 46 Q32 50 18 46 Z" fill="#dca434" stroke="#694208" strokeWidth="1.6" />
-          <rect x="29" y="46" width="6" height="9" rx="2" fill="#82281e" stroke="#42120d" strokeWidth="1.5" />
-          <circle cx="32" cy="57" r="3.4" fill="#eab94f" stroke="#694208" strokeWidth="1.5" />
         </g>
       );
     case 'bastoni':
+      // Classic Tunisian black club (Trefle / Bastoni)
       return (
         <g transform={transform}>
-          <path
-            d="M27.5 10 C25 18 28 38 29 55 H35 C36 38 39 18 36.5 10 C35 7 29 7 27.5 10 Z"
-            fill={`url(#club-${uid})`}
-            stroke="#2f1705"
-            strokeWidth="2.1"
-          />
-          <path d="M26 23 C19 19 16 14 20 11 C24 12 27 17 28 22 Z" fill="#2d7d47" stroke="#174525" strokeWidth="1.4" />
-          <path d="M38 31 C45 27 48 22 44 19 C40 20 37 25 36 30 Z" fill="#3a9456" stroke="#174525" strokeWidth="1.4" />
-          <circle cx="32" cy="14" r="2.2" fill="#dfa94e" />
-          <circle cx="32" cy="38" r="2.2" fill="#dfa94e" />
+          <circle cx="32" cy="20" r="10.5" fill={fill} />
+          <circle cx="20" cy="36" r="10.5" fill={fill} />
+          <circle cx="44" cy="36" r="10.5" fill={fill} />
+          <path d="M29 35 L35 35 L37 49 Q38.5 53.5 41 56 H23 Q25.5 53.5 27 49 Z" fill={fill} />
         </g>
       );
   }
 }
 
-const PIP_COORDS: Record<number, Array<[number, number, number?]>> = {
+// Exact pip coordinates matching Tunisian RT 40-card deck (including exact 7 layout from reference)
+const PIP_LAYOUTS: Record<number, Array<[number, number, number?]>> = {
+  1: [[50, 72, 0]],
   2: [
-    [50, 42, 0],
-    [50, 102, 180],
+    [50, 33, 0],
+    [50, 111, 180],
   ],
   3: [
-    [50, 34, 0],
+    [50, 29, 0],
     [50, 72, 0],
-    [50, 110, 180],
+    [50, 115, 180],
   ],
   4: [
-    [33, 40, 0],
-    [67, 40, 0],
-    [33, 104, 180],
-    [67, 104, 180],
+    [29, 32, 0],
+    [71, 32, 0],
+    [29, 112, 180],
+    [71, 112, 180],
   ],
   5: [
-    [32, 38, 0],
-    [68, 38, 0],
+    [29, 31, 0],
+    [71, 31, 0],
     [50, 72, 0],
-    [32, 106, 180],
-    [68, 106, 180],
+    [29, 113, 180],
+    [71, 113, 180],
   ],
   6: [
-    [33, 35, 0],
-    [67, 35, 0],
-    [33, 72, 0],
-    [67, 72, 0],
-    [33, 109, 180],
-    [67, 109, 180],
+    [29, 29, 0],
+    [71, 29, 0],
+    [29, 72, 0],
+    [71, 72, 0],
+    [29, 115, 180],
+    [71, 115, 180],
   ],
   7: [
-    [32, 34, 0],
-    [68, 34, 0],
-    [32, 72, 0],
-    [50, 72, 0],
-    [68, 72, 0],
-    [32, 110, 180],
-    [68, 110, 180],
+    [29, 28, 0],
+    [71, 28, 0],
+    [50, 48, 0],
+    [29, 69, 0],
+    [71, 69, 0],
+    [29, 114, 180],
+    [71, 114, 180],
   ],
 };
 
-function renderCurvedSword({
-  key,
-  x,
-  y,
-  rot,
-  uid,
-  scale = 1,
+function CourtHalf({
+  suit,
+  value,
 }: {
-  key: string;
-  x: number;
-  y: number;
-  rot: number;
-  uid: string;
-  scale?: number;
+  suit: Suit;
+  value: 8 | 9 | 10;
 }) {
   return (
-    <g key={key} transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
-      <path
-        d="M 0 -36 Q 8 -14 3 16 L -3 16 Q 1 -14 -4 -30 Z"
-        fill={`url(#blade-${uid})`}
-        stroke="#153147"
-        strokeWidth="1.6"
-      />
-      <rect x="-8" y="15" width="16" height="3.5" rx="1.5" fill="#d9a133" stroke="#664007" strokeWidth="1.1" />
-      <rect x="-2.2" y="18.5" width="4.4" height="7" rx="1.2" fill="#81261c" stroke="#42120d" strokeWidth="1" />
-      <circle cx="0" cy="27" r="2.2" fill="#e6b74c" stroke="#664007" strokeWidth="1" />
-    </g>
-  );
-}
-
-function renderBaton({
-  key,
-  x,
-  y,
-  rot,
-  uid,
-  scale = 1,
-}: {
-  key: string;
-  x: number;
-  y: number;
-  rot: number;
-  uid: string;
-  scale?: number;
-}) {
-  return (
-    <g key={key} transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`}>
-      <path
-        d="M -3.5 -32 C -5 -16 -3 14 -2.5 30 L 2.5 30 C 3 14 5 -16 3.5 -32 C 2 -35 -2 -35 -3.5 -32 Z"
-        fill={`url(#club-${uid})`}
-        stroke="#2f1705"
-        strokeWidth="1.5"
-      />
-      <path d="M -3 -12 C -10 -16 -12 -21 -8 -23 C -5 -22 -3 -17 -2 -13 Z" fill="#2d7d47" stroke="#164223" strokeWidth="1" />
-      <path d="M 3 4 C 10 0 12 -5 8 -7 C 5 -6 3 -1 2 3 Z" fill="#3a9456" stroke="#164223" strokeWidth="1" />
-      <circle cx="0" cy="-24" r="1.6" fill="#e0ab52" />
-      <circle cx="0" cy="18" r="1.6" fill="#e0ab52" />
-    </g>
-  );
-}
-
-function AceArtwork({ suit, uid }: { suit: Suit; uid: string }) {
-  if (suit === 'dinari') {
-    return (
-      <g>
-        {/* Tunisian Sunburst Rosette around Ace of Dinari */}
-        {Array.from({ length: 12 }, (_, idx) => (
-          <polygon
-            key={idx}
-            points="50,24 53,36 47,36"
-            fill="#d99a26"
-            opacity="0.7"
-            transform={`rotate(${idx * 30} 50 72)`}
-          />
-        ))}
-        <circle cx="50" cy="72" r="31" fill="none" stroke="#9b630c" strokeWidth="1.6" strokeDasharray="4 2" />
-        <SuitGlyph suit="dinari" uid={uid} cx={50} cy={72} scale={1.15} />
-      </g>
-    );
-  }
-  if (suit === 'kopa') {
-    return (
-      <g>
-        <path d="M24 55 C16 62 18 82 28 84" fill="none" stroke="#c8912a" strokeWidth="2.5" />
-        <path d="M76 55 C84 62 82 82 72 84" fill="none" stroke="#c8912a" strokeWidth="2.5" />
-        <circle cx="50" cy="72" r="32" fill="none" stroke="#c73228" strokeWidth="1.2" opacity="0.35" />
-        <SuitGlyph suit="kopa" uid={uid} cx={50} cy={72} scale={1.22} />
-      </g>
-    );
-  }
-  if (suit === 'spada') {
-    return (
-      <g>
-        <path d="M35 98 C24 84 26 55 37 42" fill="none" stroke="#2d7b48" strokeWidth="2" />
-        <path d="M65 98 C76 84 74 55 63 42" fill="none" stroke="#2d7b48" strokeWidth="2" />
-        <SuitGlyph suit="spada" uid={uid} cx={50} cy={72} scale={1.32} />
-      </g>
-    );
-  }
-  return (
     <g>
-      <circle cx="50" cy="72" r="29" fill="none" stroke="#2d7b48" strokeWidth="1.5" strokeDasharray="3 3" />
-      <SuitGlyph suit="bastoni" uid={uid} cx={50} cy={72} scale={1.3} />
-    </g>
-  );
-}
+      {/* Suit pip in top-left inside black frame */}
+      <SuitShape suit={suit} cx={20} cy={22} scale={0.34} />
 
-function FigureArtwork({ suit, value, uid }: { suit: Suit; value: 8 | 9 | 10; uid: string }) {
-  const tunicColor =
-    suit === 'dinari'
-      ? '#c97b14'
-      : suit === 'kopa'
-      ? '#b32820'
-      : suit === 'spada'
-      ? '#1d5278'
-      : '#24683b';
-
-  const robeAccent = suit === 'kopa' ? '#e8b648' : '#d63e30';
-
-  return (
-    <g>
-      {/* Arch frame behind traditional Tunisian court figure */}
-      <path
-        d="M22 122 V52 C22 33 78 33 78 52 V122 Z"
-        fill="#f7eed5"
-        stroke="#b5862e"
-        strokeWidth="1.4"
-      />
-
-      {value === 8 && (
-        /* 8 = Fante / Valet (Court Soldier/Page) */
+      {value === 10 && (
+        /* 10 = Roi (King) - Classic Red / Green / Gold / Black line-art */
         <g>
-          {/* Plumed cap */}
-          <path d="M40 44 Q50 34 60 44 Z" fill={robeAccent} stroke="#23180c" strokeWidth="1.4" />
-          <path d="M58 38 Q68 32 65 44" fill="none" stroke="#d89b28" strokeWidth="2.4" />
-          {/* Head */}
-          <circle cx="50" cy="52" r="8" fill="#f3c59c" stroke="#3b2613" strokeWidth="1.4" />
-          <circle cx="47.5" cy="51.5" r="1.1" fill="#2b1b0e" />
-          <circle cx="52.5" cy="51.5" r="1.1" fill="#2b1b0e" />
-          {/* Tunic & cape */}
-          <path d="M35 63 L65 63 L69 98 L31 98 Z" fill={tunicColor} stroke="#281a0d" strokeWidth="1.5" />
-          <path d="M45 63 L55 63 L53 98 L47 98 Z" fill="#f3cb63" />
-          {/* Boots / legs */}
-          <rect x="38" y="98" width="9" height="19" rx="3" fill="#2c3e50" stroke="#18222c" strokeWidth="1.2" />
-          <rect x="53" y="98" width="9" height="19" rx="3" fill="#2c3e50" stroke="#18222c" strokeWidth="1.2" />
-          {/* Suit emblem held in hand */}
-          <SuitGlyph suit={suit} uid={uid} cx={68} cy={76} scale={0.44} />
+          {/* Crown */}
+          <polygon
+            points="43,18 44,12 48,15 51,10 55,15 59,12 60,18"
+            fill="#f5c118"
+            stroke="#000"
+            strokeWidth="1.2"
+          />
+          {/* Hair & Bearded Face */}
+          <path d="M40 20 Q36 32 39 40 L44 38 L44 22 Z" fill="#fff" stroke="#000" strokeWidth="1.1" />
+          <path d="M63 20 Q67 32 64 40 L59 38 L59 22 Z" fill="#fff" stroke="#000" strokeWidth="1.1" />
+          <circle cx="51.5" cy="26" r="7" fill="#fff" stroke="#000" strokeWidth="1.2" />
+          <path d="M45.5 28 Q51.5 36 57.5 28 L55 34 L48 34 Z" fill="#fff" stroke="#000" strokeWidth="1" />
+          <circle cx="49" cy="24.5" r="0.9" fill="#000" />
+          <circle cx="54" cy="24.5" r="0.9" fill="#000" />
+
+          {/* Royal Robe (Red cloak, Green sleeve, Black collar, Gold trim) */}
+          <path d="M31 43 Q42 33 52 35 L68 35 Q76 46 74 72 H28 Q29 52 31 43 Z" fill="#e21b1b" stroke="#000" strokeWidth="1.3" />
+          <path d="M43 35 L60 35 L58 72 L45 72 Z" fill="#0d0d0d" />
+          <path d="M27 42 Q34 38 41 44 L38 61 L25 56 Z" fill="#4c9648" stroke="#000" strokeWidth="1.2" />
+          {/* Gold sash & diagonal trim */}
+          <path d="M28 65 L68 41 L71 46 L31 70 Z" fill="#0d0d0d" stroke="#f5c118" strokeWidth="1" />
+          <circle cx="48" cy="54" r="1.4" fill="#fff" />
+          <circle cx="54" cy="50.5" r="1.4" fill="#fff" />
+          <circle cx="60" cy="47" r="1.4" fill="#fff" />
+
+          {/* Scepter held in left hand */}
+          <rect x="20" y="34" width="3.5" height="27" rx="1.5" fill="#f5c118" stroke="#000" strokeWidth="1.1" />
+          <circle cx="21.75" cy="33" r="2.6" fill="#f5c118" stroke="#000" strokeWidth="1.1" />
+          <rect x="18.5" y="54" width="6.5" height="5" rx="2" fill="#fff" stroke="#000" strokeWidth="1.1" />
         </g>
       )}
 
       {value === 9 && (
-        /* 9 = Cavallo / Knight on Horseback (Classic Tunisian/Italian 9) */
+        /* 9 = Dame (Queen) - Classic Red / Green / Gold / Black line-art */
         <g>
-          {/* Horse silhouette */}
-          <path
-            d="M27 108 L31 90 Q36 80 54 81 L65 65 L72 68 L67 83 Q72 91 70 112 L64 112 L63 97 L40 97 L34 112 Z"
-            fill="#f7f4eb"
-            stroke="#3a2818"
-            strokeWidth="1.6"
-          />
-          {/* Gold saddle blanket */}
-          <path d="M41 80 H58 L56 93 H43 Z" fill={robeAccent} stroke="#d49b31" strokeWidth="1.4" />
-          {/* Rider */}
-          <circle cx="49" cy="50" r="7" fill="#f3c59c" stroke="#3b2613" strokeWidth="1.3" />
-          <path d="M40 46 Q49 36 58 46 Z" fill="#d9a134" stroke="#5c3906" strokeWidth="1.3" />
-          <path d="M39 59 L59 59 L57 82 L41 82 Z" fill={tunicColor} stroke="#281a0d" strokeWidth="1.4" />
-          {/* Held suit emblem */}
-          <SuitGlyph suit={suit} uid={uid} cx={30} cy={68} scale={0.45} />
-        </g>
-      )}
-
-      {value === 10 && (
-        /* 10 = Re / Shayeb (Crowned King) */
-        <g>
-          {/* Golden Crown */}
+          {/* Queen Crown & Veil */}
           <polygon
-            points="39,43 41,33 46,38 50,31 54,38 59,33 61,43"
-            fill="#f6cf58"
-            stroke="#704708"
-            strokeWidth="1.4"
+            points="44,18 46,12 51,16 56,12 58,18"
+            fill="#f5c118"
+            stroke="#000"
+            strokeWidth="1.2"
           />
-          {/* Head & Kingly Beard */}
-          <circle cx="50" cy="51" r="8" fill="#f3c59c" stroke="#3b2613" strokeWidth="1.4" />
-          <path d="M43 54 Q50 64 57 54 L54 61 L46 61 Z" fill="#e8e2d5" stroke="#5e5344" strokeWidth="1" />
-          <circle cx="47.5" cy="50" r="1.1" fill="#2b1b0e" />
-          <circle cx="52.5" cy="50" r="1.1" fill="#2b1b0e" />
-          {/* Royal Mantle */}
-          <path d="M31 62 L69 62 L73 116 L27 116 Z" fill={tunicColor} stroke="#281a0d" strokeWidth="1.6" />
-          <path d="M44 62 L56 62 L59 116 L41 116 Z" fill={robeAccent} stroke="#d49b31" strokeWidth="1.2" />
-          <rect x="33" y="88" width="34" height="5" fill="#f3c959" stroke="#6c4508" strokeWidth="1" />
-          {/* Scepter + Suit emblem */}
-          <line x1="29" y1="68" x2="29" y2="112" stroke="#d9a133" strokeWidth="2.4" />
-          <SuitGlyph suit={suit} uid={uid} cx={68} cy={76} scale={0.46} />
+          <path d="M40 19 Q35 30 39 39 L44 37 Z" fill="#f5c118" stroke="#000" strokeWidth="1.1" />
+          <path d="M62 19 Q67 30 63 39 L58 37 Z" fill="#f5c118" stroke="#000" strokeWidth="1.1" />
+          <circle cx="51" cy="26" r="6.8" fill="#fff" stroke="#000" strokeWidth="1.2" />
+          <circle cx="48.5" cy="25" r="0.9" fill="#000" />
+          <circle cx="53.5" cy="25" r="0.9" fill="#000" />
+          <path d="M49 29 Q51 30.5 53 29" fill="none" stroke="#e21b1b" strokeWidth="1" />
+
+          {/* Gown */}
+          <path d="M33 41 Q43 34 51 35 Q61 34 70 42 L73 72 H29 Z" fill="#4c9648" stroke="#000" strokeWidth="1.3" />
+          <path d="M44 36 L58 36 L62 72 H40 Z" fill="#e21b1b" stroke="#000" strokeWidth="1.1" />
+          <path d="M47 36 L55 36 L54 72 H48 Z" fill="#f5c118" stroke="#000" strokeWidth="1" />
+          {/* Flower held in hand */}
+          <line x1="25" y1="42" x2="29" y2="62" stroke="#4c9648" strokeWidth="1.8" />
+          <circle cx="24" cy="40" r="4" fill="#e21b1b" stroke="#000" strokeWidth="1" />
+          <circle cx="24" cy="40" r="1.4" fill="#f5c118" />
+        </g>
+      )}
+
+      {value === 8 && (
+        /* 8 = Valet (Jack) - Classic Red / Green / Gold / Black line-art */
+        <g>
+          {/* Plumed Cap */}
+          <path d="M41 19 Q51 10 61 19 Z" fill="#e21b1b" stroke="#000" strokeWidth="1.2" />
+          <path d="M58 14 Q67 10 66 20" fill="none" stroke="#f5c118" strokeWidth="2.4" />
+          {/* Face */}
+          <circle cx="51" cy="26" r="6.8" fill="#fff" stroke="#000" strokeWidth="1.2" />
+          <circle cx="48.5" cy="25" r="0.9" fill="#000" />
+          <circle cx="53.5" cy="25" r="0.9" fill="#000" />
+          {/* Tunic */}
+          <path d="M34 40 Q43 34 51 35 Q60 34 68 41 L71 72 H31 Z" fill="#f5c118" stroke="#000" strokeWidth="1.3" />
+          <path d="M43 36 L59 36 L57 72 H45 Z" fill="#4c9648" stroke="#000" strokeWidth="1.1" />
+          <path d="M30 43 L40 42 L38 60 L27 57 Z" fill="#e21b1b" stroke="#000" strokeWidth="1.1" />
+          {/* Halberd / Staff */}
+          <line x1="23" y1="30" x2="23" y2="70" stroke="#000" strokeWidth="1.8" />
+          <polygon points="23,28 28,36 23,41 18,36" fill="#f5c118" stroke="#000" strokeWidth="1" />
         </g>
       )}
     </g>
   );
-}
-
-function CardArtwork({ card, uid }: { card: Card; uid: string }) {
-  const { suit, value } = card;
-  const hayya = isHayya(card);
-
-  if (value === 1) {
-    return <AceArtwork suit={suit} uid={uid} />;
-  }
-
-  if (value >= 8) {
-    return <FigureArtwork suit={suit} value={value as 8 | 9 | 10} uid={uid} />;
-  }
-
-  // Interlaced Spada (Swords) 2..7
-  if (suit === 'spada') {
-    if (value === 2) {
-      return (
-        <g>
-          {renderCurvedSword({ key: 's1', x: 50, y: 72, rot: -26, uid, scale: 1.05 })}
-          {renderCurvedSword({ key: 's2', x: 50, y: 72, rot: 26, uid, scale: 1.05 })}
-        </g>
-      );
-    }
-    if (value === 3) {
-      return (
-        <g>
-          {renderCurvedSword({ key: 's1', x: 50, y: 72, rot: -32, uid, scale: 1 })}
-          {renderCurvedSword({ key: 's2', x: 50, y: 72, rot: 32, uid, scale: 1 })}
-          <SuitGlyph suit="spada" uid={uid} cx={50} cy={72} scale={0.78} />
-        </g>
-      );
-    }
-    if (value === 4) {
-      return (
-        <g>
-          {renderCurvedSword({ key: 's1', x: 35, y: 48, rot: 22, uid, scale: 0.72 })}
-          {renderCurvedSword({ key: 's2', x: 65, y: 48, rot: -22, uid, scale: 0.72 })}
-          {renderCurvedSword({ key: 's3', x: 35, y: 96, rot: 158, uid, scale: 0.72 })}
-          {renderCurvedSword({ key: 's4', x: 65, y: 96, rot: -158, uid, scale: 0.72 })}
-        </g>
-      );
-    }
-    if (value === 5) {
-      return (
-        <g>
-          {renderCurvedSword({ key: 's1', x: 34, y: 46, rot: 22, uid, scale: 0.68 })}
-          {renderCurvedSword({ key: 's2', x: 66, y: 46, rot: -22, uid, scale: 0.68 })}
-          <SuitGlyph suit="spada" uid={uid} cx={50} cy={72} scale={0.55} />
-          {renderCurvedSword({ key: 's3', x: 34, y: 98, rot: 158, uid, scale: 0.68 })}
-          {renderCurvedSword({ key: 's4', x: 66, y: 98, rot: -158, uid, scale: 0.68 })}
-        </g>
-      );
-    }
-    // 6 or 7 Spada
-    return (
-      <g>
-        {renderCurvedSword({ key: 's1', x: 30, y: 44, rot: 14, uid, scale: 0.62 })}
-        {renderCurvedSword({ key: 's2', x: 50, y: 44, rot: 0, uid, scale: 0.62 })}
-        {renderCurvedSword({ key: 's3', x: 70, y: 44, rot: -14, uid, scale: 0.62 })}
-        {value === 7 && <SuitGlyph suit="spada" uid={uid} cx={50} cy={72} scale={0.48} />}
-        {renderCurvedSword({ key: 's4', x: 30, y: 100, rot: 166, uid, scale: 0.62 })}
-        {renderCurvedSword({ key: 's5', x: 50, y: 100, rot: 180, uid, scale: 0.62 })}
-        {renderCurvedSword({ key: 's6', x: 70, y: 100, rot: -166, uid, scale: 0.62 })}
-      </g>
-    );
-  }
-
-  // Interlaced Bastoni (Clubs) 2..7
-  if (suit === 'bastoni') {
-    if (value === 2) {
-      return (
-        <g>
-          {renderBaton({ key: 'b1', x: 50, y: 72, rot: -28, uid, scale: 1.05 })}
-          {renderBaton({ key: 'b2', x: 50, y: 72, rot: 28, uid, scale: 1.05 })}
-        </g>
-      );
-    }
-    if (value === 3) {
-      return (
-        <g>
-          {renderBaton({ key: 'b1', x: 50, y: 72, rot: -32, uid, scale: 0.96 })}
-          {renderBaton({ key: 'b2', x: 50, y: 72, rot: 32, uid, scale: 0.96 })}
-          {renderBaton({ key: 'b3', x: 50, y: 72, rot: 0, uid, scale: 0.98 })}
-        </g>
-      );
-    }
-    if (value === 4 || value === 5) {
-      return (
-        <g>
-          {renderBaton({ key: 'b1', x: 35, y: 46, rot: -24, uid, scale: 0.68 })}
-          {renderBaton({ key: 'b2', x: 35, y: 46, rot: 24, uid, scale: 0.68 })}
-          {value === 5 && <SuitGlyph suit="bastoni" uid={uid} cx={50} cy={72} scale={0.5} />}
-          {renderBaton({ key: 'b3', x: 65, y: 98, rot: -24, uid, scale: 0.68 })}
-          {renderBaton({ key: 'b4', x: 65, y: 98, rot: 24, uid, scale: 0.68 })}
-        </g>
-      );
-    }
-    // 6 or 7 Bastoni
-    return (
-      <g>
-        {renderBaton({ key: 'b1', x: 31, y: 44, rot: -15, uid, scale: 0.62 })}
-        {renderBaton({ key: 'b2', x: 50, y: 44, rot: 0, uid, scale: 0.62 })}
-        {renderBaton({ key: 'b3', x: 69, y: 44, rot: 15, uid, scale: 0.62 })}
-        {value === 7 && <SuitGlyph suit="bastoni" uid={uid} cx={50} cy={72} scale={0.46} />}
-        {renderBaton({ key: 'b4', x: 31, y: 100, rot: -15, uid, scale: 0.62 })}
-        {renderBaton({ key: 'b5', x: 50, y: 100, rot: 0, uid, scale: 0.62 })}
-        {renderBaton({ key: 'b6', x: 69, y: 100, rot: 15, uid, scale: 0.62 })}
-      </g>
-    );
-  }
-
-  // Dinari & Kopa exact pip grids 2..7
-  const coords = PIP_COORDS[value] || [[50, 72, 0]];
-  const pipScale = value <= 3 ? 0.56 : value <= 5 ? 0.45 : 0.39;
-
-  return (
-    <g>
-      {hayya && (
-        <circle
-          cx="50"
-          cy="72"
-          r="20"
-          fill="#ffd95a"
-          opacity="0.32"
-        />
-      )}
-      {coords.map(([x, y, rot = 0], idx) => (
-        <SuitGlyph
-          key={idx}
-          suit={suit}
-          uid={uid}
-          cx={x}
-          cy={y}
-          scale={hayya && idx === 3 ? pipScale * 1.16 : pipScale}
-          rotation={rot}
-        />
-      ))}
-    </g>
-  );
-}
-
-function getSuitColor(suit: Suit): string {
-  switch (suit) {
-    case 'dinari':
-      return '#a96200';
-    case 'kopa':
-      return '#a81f18';
-    case 'spada':
-      return '#17486c';
-    case 'bastoni':
-      return '#1f5e35';
-  }
-}
-
-function getRankCornerLabel(value: CardValue): string {
-  return String(value);
-}
-
-function getFigureSubLabel(value: CardValue): string | null {
-  if (value === 8) return 'J';
-  if (value === 9) return 'C';
-  if (value === 10) return 'R';
-  return null;
 }
 
 export const PlayingCard: React.FC<PlayingCardProps> = ({
@@ -566,38 +259,41 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
     return (
       <div className={classes} aria-label="Hidden card">
         <div className="chkoba-card-back-pattern">
-          {/* Classic Tunisian Café Crimson & Gold Tartan-Zellige Back */}
+          {/* Exact Tunisian "RT" Red Lattice Card Back */}
           <svg viewBox="0 0 80 116" className="chkoba-back-svg" aria-hidden="true">
-            <rect x="0" y="0" width="80" height="116" fill="#fcf8ee" />
-            <rect x="4" y="4" width="72" height="108" rx="5" fill="#7c151b" stroke="#c89432" strokeWidth="2" />
-            <rect x="8" y="8" width="64" height="100" rx="3" fill="none" stroke="#f2cf78" strokeWidth="1" opacity="0.85" />
-            <pattern id={`backpat-${uid}`} width="16" height="16" patternUnits="userSpaceOnUse">
-              <path d="M8 0 L16 8 L8 16 L0 8 Z" fill="none" stroke="#e4b34e" strokeWidth="0.8" opacity="0.45" />
-              <circle cx="8" cy="8" r="1.3" fill="#f7da88" opacity="0.55" />
-            </pattern>
-            <rect x="10" y="10" width="60" height="96" fill={`url(#backpat-${uid})`} />
-            <g transform="translate(40 58)">
-              <polygon points="0,-20 5.5,-5.5 20,0 5.5,5.5 0,20 -5.5,5.5 -20,0 -5.5,-5.5" fill="#f5d376" />
-              <polygon
-                points="0,-13 9,-9 13,0 9,9 0,13 -9,9 -13,0 -9,-9"
-                fill="#7c151b"
-                stroke="#f5d376"
-                strokeWidth="1.2"
+            <rect x="0" y="0" width="80" height="116" fill="#ffffff" />
+            <pattern id={`rt-${uid}`} width="12" height="14" patternUnits="userSpaceOnUse">
+              <path
+                d="M0 3.5 L3.5 0 L8.5 0 L12 3.5 L12 10.5 L8.5 14 L3.5 14 L0 10.5 Z"
+                fill="none"
+                stroke="#ff1a1a"
+                strokeWidth="0.7"
               />
-              <circle cx="0" cy="0" r="4" fill="#f5d376" />
-            </g>
+              <polygon points="6,0 7.2,1.5 6,3 4.8,1.5" fill="#ff1a1a" />
+              <polygon points="0,7 1.3,8.5 0,10" fill="#ff1a1a" />
+              <polygon points="12,7 10.7,8.5 12,10" fill="#ff1a1a" />
+              <text
+                x="6"
+                y="9.3"
+                textAnchor="middle"
+                fontFamily="Arial, sans-serif"
+                fontWeight="700"
+                fontSize="5.2"
+                fill="#ff1a1a"
+              >
+                RT
+              </text>
+            </pattern>
+            <rect x="5" y="5" width="70" height="106" fill={`url(#rt-${uid})`} stroke="#000000" strokeWidth="1.8" />
           </svg>
         </div>
       </div>
     );
   }
 
-  const color = getSuitColor(card.suit);
-  const rankText = getRankCornerLabel(card.value);
-  const figureTag = getFigureSubLabel(card.value);
   const hayya = isHayya(card);
-
   const Tag = onClick ? 'button' : 'div';
+  const pips = PIP_LAYOUTS[card.value];
 
   return (
     <Tag
@@ -605,111 +301,57 @@ export const PlayingCard: React.FC<PlayingCardProps> = ({
       className={classes}
       onClick={disabled ? undefined : onClick}
       disabled={onClick ? disabled : undefined}
-      style={{ color }}
       aria-label={`${card.value} of ${card.suit}`}
     >
       <svg viewBox="0 0 100 144" className="chkoba-face-svg" aria-hidden="true">
-        <SuitDefs uid={uid} />
-        {/* Ivory card stock & classic Tunisian double inner frame */}
-        <rect x="0" y="0" width="100" height="144" rx="9" fill="#fdfaf0" />
+        <defs>
+          <clipPath id={`top-${uid}`}>
+            <rect x="7" y="7" width="86" height="65" />
+          </clipPath>
+          <clipPath id={`inner-${uid}`}>
+            <rect x="7" y="7" width="86" height="130" />
+          </clipPath>
+        </defs>
+
+        {/* Crisp white Tunisian card background */}
+        <rect x="0" y="0" width="100" height="144" rx="6" fill="#ffffff" />
+
+        {/* Sharp black inner border (exact match to Tunisian RT deck) */}
         <rect
-          x="5.5"
-          y="5.5"
-          width="89"
-          height="133"
-          rx="5"
-          fill="none"
-          stroke="#1e2d3b"
-          strokeWidth="1.15"
-          opacity="0.72"
-        />
-        <rect
-          x="8"
-          y="8"
-          width="84"
-          height="128"
-          rx="3.5"
-          fill="none"
-          stroke={hayya ? '#d49419' : color}
-          strokeWidth="0.75"
-          opacity="0.48"
+          x="6.5"
+          y="6.5"
+          width="87"
+          height="131"
+          fill={hayya ? '#fffdf3' : '#ffffff'}
+          stroke="#000000"
+          strokeWidth="2.1"
         />
 
-        {/* Top-Left Index */}
-        <text
-          x="15.5"
-          y="23"
-          textAnchor="middle"
-          fontFamily="Georgia, 'Times New Roman', serif"
-          fontWeight="800"
-          fontSize="13.5"
-          fill={color}
-        >
-          {rankText}
-        </text>
-        {figureTag && (
-          <text
-            x="15.5"
-            y="32"
-            textAnchor="middle"
-            fontFamily="Georgia, serif"
-            fontWeight="700"
-            fontSize="7.5"
-            fill={color}
-            opacity="0.85"
-          >
-            {figureTag}
-          </text>
-        )}
-
-        {/* Bottom-Right Index (inverted) */}
-        <g transform="rotate(180 50 72)">
-          <text
-            x="15.5"
-            y="23"
-            textAnchor="middle"
-            fontFamily="Georgia, 'Times New Roman', serif"
-            fontWeight="800"
-            fontSize="13.5"
-            fill={color}
-          >
-            {rankText}
-          </text>
-          {figureTag && (
-            <text
-              x="15.5"
-              y="32"
-              textAnchor="middle"
-              fontFamily="Georgia, serif"
-              fontWeight="700"
-              fontSize="7.5"
-              fill={color}
-              opacity="0.85"
-            >
-              {figureTag}
-            </text>
-          )}
-        </g>
-
-        {/* Authentic Tunisian Pip / Figure Artwork */}
-        <CardArtwork card={card} uid={uid} />
-
-        {/* El Hayya Ribbon */}
-        {hayya && (
+        {card.value >= 8 ? (
+          <g clipPath={`url(#inner-${uid})`}>
+            {/* Top-half court illustration */}
+            <g clipPath={`url(#top-${uid})`}>
+              <CourtHalf suit={card.suit} value={card.value as 8 | 9 | 10} />
+            </g>
+            {/* Mirrored bottom-half court illustration */}
+            <g transform="rotate(180 50 72)" clipPath={`url(#top-${uid})`}>
+              <CourtHalf suit={card.suit} value={card.value as 8 | 9 | 10} />
+            </g>
+            {/* Center divider hairline */}
+            <line x1="6.5" y1="72" x2="93.5" y2="72" stroke="#000000" strokeWidth="0.9" opacity="0.28" />
+          </g>
+        ) : (
           <g>
-            <rect x="27" y="119" width="46" height="12" rx="4" fill="#c78b12" />
-            <text
-              x="50"
-              y="128"
-              textAnchor="middle"
-              fontFamily="sans-serif"
-              fontWeight="800"
-              fontSize="7.2"
-              fill="#fffbeb"
-              letterSpacing="0.5"
-            >
-              ★ HAYYA
-            </text>
+            {pips?.map(([x, y, rot = 0], idx) => (
+              <SuitShape
+                key={idx}
+                suit={card.suit}
+                cx={x}
+                cy={y}
+                scale={card.value === 1 ? 0.95 : 0.45}
+                rotation={rot}
+              />
+            ))}
           </g>
         )}
       </svg>
