@@ -1,0 +1,6 @@
+{
+  "appId": "com.ilray03.chkobacafe",
+  "appName": "Chkoba Cafe",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Chkoba Café — Tunisian Card Game",
+  "short_name": "Chkoba Café",
+  "description": "Authentic Tunisian Chkoba card game with 1v1, 2v2, Smart AI, Local Pass & Play, and Online Multiplayer.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0d261d",
+  "theme_color": "#143a2e",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
